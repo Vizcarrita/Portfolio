@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
 
 /**
  * Sección "Sobre mí": presentación personal del desarrollador,
@@ -6,7 +7,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
  */
 @Component({
   selector: 'app-sobre-mi',
-  imports: [],
+  imports: [NgOptimizedImage],
   templateUrl: './sobre-mi.component.html',
   styleUrl: './sobre-mi.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

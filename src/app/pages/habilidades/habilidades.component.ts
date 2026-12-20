@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
 
 /**
  * Sección de habilidades técnicas.
@@ -6,7 +7,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
  */
 @Component({
   selector: 'app-habilidades',
-  imports: [],
+  imports: [NgOptimizedImage],
   templateUrl: './habilidades.component.html',
   styleUrl: './habilidades.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

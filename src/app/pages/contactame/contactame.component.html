@@ -1,9 +1,9 @@
 <!-- Sección de contacto con formulario conectado a Formspree -->
-<section class="bg-transparent" id="section5">
+<section class="bg-transparent">
   <div class="pr-4">
 
     <h2 class="text-3xl text-[#f2f2f2] font-semibold mb-6 flex gap-x-3 items-center">
-      <i class="fa-solid fa-envelope" aria-hidden="true"></i>Contáctame
+      <svg class="h-[1em] w-auto fill-current" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>Contáctame
     </h2>
 
     <p class="text-lg mb-4 text-balance text-gray-300">
@@ -11,10 +11,11 @@
     </p>
 
     <!--
-      Formulario enviado vía POST a Formspree (servicio gratuito de gestión de formularios).
+      Formulario enviado a Formspree con fetch, para mostrar el estado sin salir del sitio.
+      Sin JS, el action/method nativo sigue funcionando como respaldo.
       Cada campo: label[for] debe coincidir exactamente con input[id] para accesibilidad.
     -->
-    <form class="space-y-8" action="https://formspree.io/f/moqogjdo" method="POST">
+    <form class="space-y-8" action="https://formspree.io/f/moqogjdo" method="POST" (submit)="enviar($event)">
 
       <div>
         <!-- CORRECCIÓN: for="name" (antes era for="subject", no coincidía con id="name") -->
@@ -46,14 +47,24 @@
           id="message"
           rows="6"
           class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-          placeholder="Deja un mensaje..."></textarea>
+          placeholder="Deja un mensaje..."
+          required></textarea>
       </div>
 
       <button
         type="submit"
-        class="py-3 px-5 text-sm font-medium text-center text-white rounded-lg bg-[#1d4ed8] sm:w-fit hover:bg-[#1e40af] focus:ring-4 focus:outline-none focus:ring-[#93c5fd] dark:bg-[#2563eb] dark:hover:bg-[#1d4ed8] dark:focus:ring-[#1e40af]">
-        Enviar mensaje
+        [disabled]="estado() === 'enviando'"
+        class="disabled:opacity-60 disabled:cursor-wait py-3 px-5 text-sm font-medium text-center text-white rounded-lg bg-[#1d4ed8] sm:w-fit hover:bg-[#1e40af] focus:ring-4 focus:outline-none focus:ring-[#93c5fd] dark:bg-[#2563eb] dark:hover:bg-[#1d4ed8] dark:focus:ring-[#1e40af]">
+        {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar mensaje' }}
       </button>
+
+      <!-- role="status" + aria-live: los lectores de pantalla anuncian el resultado -->
+      <p role="status" aria-live="polite" class="text-sm">
+        @switch (estado()) {
+          @case ('ok') { <span class="text-green-300">¡Gracias! Te responderé pronto.</span> }
+          @case ('error') { <span class="text-red-300">No se pudo enviar. Inténtalo de nuevo o escríbeme por LinkedIn.</span> }
+        }
+      </p>
 
     </form>
   </div>
