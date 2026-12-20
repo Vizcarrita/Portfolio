@@ -17,7 +17,9 @@
     "@angular/forms": "^22.3.4",
     "@angular/platform-browser": "^22.3.4",
     "@angular/platform-browser-dynamic": "^22.3.4",
+    "@angular/platform-server": "^22.3.4",
     "@angular/router": "^22.3.4",
+    "@angular/ssr": "^22.3.2",
     "@fontsource-variable/onest": "^5.0.3",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
