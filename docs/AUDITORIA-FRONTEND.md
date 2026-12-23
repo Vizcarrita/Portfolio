@@ -255,6 +255,8 @@ it('scrollToSection centra la sección en desktop', () => {
 
 ## 5. Compatibilidad y UX técnico
 
+> **Estado (2026-12-23):** 5.1, 5.2 y 5.3 corregidos.
+
 ### Lo que está bien
 - En 375 px no hay scroll horizontal, la barra de navegación cabe (343 px) y los botones miden 36 px de alto, por encima del mínimo de 24 px de WCAG 2.2.
 - Tailwind con autoprefixer y el baseline de navegadores de Angular 22 cubren los navegadores actuales. `backdrop-blur`, `aspect-square` y `text-balance`/`text-pretty` degradan bien si no se soportan.
