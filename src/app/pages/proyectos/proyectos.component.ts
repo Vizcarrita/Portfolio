@@ -24,6 +24,29 @@ export class ProyectosComponent {
    */
   readonly proyectos: Proyecto[] = [
     {
+      titulo: 'HexaReconoce',
+      empresa: 'Hexagon',
+      descripcion: 'Demo de una aplicación para que los trabajadores de Hexagon reconozcan públicamente el buen trabajo de su equipo: muro con filtros por valor, me gusta, comentarios y ranking.',
+      imagen: 'assets/img/hexareconoce.webp',
+      alt: 'Captura de pantalla del muro de reconocimientos de HexaReconoce con datos de demostración',
+      tags: ['Angular', 'TypeScript', 'Tailwind', 'Vitest'],
+    },
+    {
+      titulo: 'GestPolv',
+      empresa: 'ENAEX',
+      descripcion: 'Prototipo para gestionar los polvorines de Enaex: muestra el plano de cada uno, cuánto espacio queda según las reglas de apilamiento y proyecta la ocupación a partir del inventario en Excel.',
+      imagen: 'assets/img/gestpolv.webp',
+      alt: 'Captura de pantalla de GestPolv con los planos de los polvorines y su nivel de ocupación',
+      tags: ['Angular', 'TypeScript', 'Tailwind', 'Vitest'],
+    },
+    {
+      titulo: 'El huerto del tío Felipe',
+      descripcion: 'Tienda web de frutas y verduras a domicilio en Calama: catálogo por categorías, carrito, pedido por WhatsApp y seguimiento de la entrega.',
+      imagen: 'assets/img/huerto-felipe.webp',
+      alt: 'Captura de pantalla de la tienda El huerto del tío Felipe con el catálogo y el resumen del pedido',
+      tags: ['Angular', 'TypeScript', 'Tailwind', 'SSR'],
+    },
+    {
       titulo: 'Dashboard ENAEX',
       empresa: 'ENAEX',
       descripcion: 'Proyecto realizado para la empresa ENAEX, con el fin de implementar un sistema de gestión de pesos para cajas de producción.',
