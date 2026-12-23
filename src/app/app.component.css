@@ -1,5 +1,10 @@
+/* Degradado en vez de imagen: no se pixela en páginas largas ni descarga nada. */
 .fondo{
-    background-image: url("../assets/img/fondo.webp");
-    background-repeat: no-repeat;
-    background-size: cover;
+    background: linear-gradient(180deg, #20366f, #215790 13%, #1d5f86 28%, #3d415f 50%, #1c3153 75%, #0b1327);
+}
+
+/* Contacto no tiene padding superior: sin esto el header fijo tapa el título. */
+#contacto{
+    display: block;
+    scroll-margin-top: 5rem;
 }

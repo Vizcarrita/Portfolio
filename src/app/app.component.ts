@@ -11,8 +11,6 @@ import { SobreMiComponent } from './pages/sobre-mi/sobre-mi.component';
  * Componente raíz de la aplicación (shell principal).
  *
  * Actúa como contenedor que orquesta las secciones del portafolio.
- * La lógica de navegación (scroll suave) reside en HeaderComponent,
- * siguiendo el principio de responsabilidad única.
  */
 @Component({
   selector: 'app-root',
