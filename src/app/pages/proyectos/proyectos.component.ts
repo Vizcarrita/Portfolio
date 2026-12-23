@@ -24,6 +24,14 @@ export class ProyectosComponent {
    */
   readonly proyectos: Proyecto[] = [
     {
+      titulo: 'HexaReconoce',
+      empresa: 'Hexagon',
+      descripcion: 'Demo de una aplicación para que los trabajadores de Hexagon reconozcan públicamente el buen trabajo de su equipo: muro con filtros por valor, me gusta, comentarios y ranking.',
+      imagen: 'assets/img/hexareconoce.webp',
+      alt: 'Captura de pantalla del muro de reconocimientos de HexaReconoce con datos de demostración',
+      tags: ['Angular', 'TypeScript', 'Tailwind', 'Vitest'],
+    },
+    {
       titulo: 'GestPolv',
       empresa: 'ENAEX',
       descripcion: 'Prototipo para gestionar los polvorines de Enaex: muestra el plano de cada uno, cuánto espacio queda según las reglas de apilamiento y proyecta la ocupación a partir del inventario en Excel.',
